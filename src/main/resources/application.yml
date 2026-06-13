@@ -1,0 +1,28 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: community-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/community
+    username: root
+    password: rootpw
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+community:
+  topics:
+    post-created: post.created
+    comment-created: comment.created
+    mood-logged: mood.logged
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
