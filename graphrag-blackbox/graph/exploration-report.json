@@ -1,0 +1,53 @@
+{
+  "endpoints" : [ {
+    "endpointId" : "get-internal-posts",
+    "totalBranches" : 0,
+    "coveredBranches" : 0,
+    "missedBranches" : [ ],
+    "pathsByEngine" : {
+      "heuristic" : 1
+    },
+    "solverRelevantMissed" : 0
+  }, {
+    "endpointId" : "get-internal-posts-id",
+    "totalBranches" : 0,
+    "coveredBranches" : 0,
+    "missedBranches" : [ ],
+    "pathsByEngine" : {
+      "heuristic" : 3
+    },
+    "solverRelevantMissed" : 0
+  }, {
+    "endpointId" : "post-internal-posts",
+    "totalBranches" : 0,
+    "coveredBranches" : 0,
+    "missedBranches" : [ ],
+    "pathsByEngine" : {
+      "fuzzer" : 5,
+      "heuristic" : 8
+    },
+    "solverRelevantMissed" : 0
+  }, {
+    "endpointId" : "post-internal-posts-id-comments",
+    "totalBranches" : 0,
+    "coveredBranches" : 0,
+    "missedBranches" : [ ],
+    "pathsByEngine" : {
+      "fuzzer" : 2,
+      "heuristic" : 5
+    },
+    "solverRelevantMissed" : 0
+  }, {
+    "endpointId" : "post-internal-posts-id-like",
+    "totalBranches" : 0,
+    "coveredBranches" : 0,
+    "missedBranches" : [ ],
+    "pathsByEngine" : {
+      "heuristic" : 1
+    },
+    "solverRelevantMissed" : 0
+  } ],
+  "coveredAppBranches" : 1,
+  "totalAppBranches" : 6,
+  "coveredAppClasses" : [ "com.tainted.community.error.GlobalExceptionHandler" ]
+}

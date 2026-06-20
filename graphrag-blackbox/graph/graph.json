@@ -1,0 +1,1396 @@
+{
+  "sutId" : "community",
+  "commitSha" : "unknown",
+  "endpoints" : [ {
+    "id" : "get-internal-posts",
+    "httpMethod" : "GET",
+    "path" : "/internal/posts",
+    "handlerClass" : "com.tainted.community.web.CommunityController",
+    "handlerMethod" : "listPosts",
+    "params" : [ ],
+    "authRequired" : false
+  }, {
+    "id" : "get-internal-posts-id",
+    "httpMethod" : "GET",
+    "path" : "/internal/posts/{id}",
+    "handlerClass" : "com.tainted.community.web.CommunityController",
+    "handlerMethod" : "getPost",
+    "params" : [ {
+      "name" : "id",
+      "javaType" : "java.lang.String",
+      "kind" : "PATH"
+    } ],
+    "authRequired" : false
+  }, {
+    "id" : "post-internal-posts",
+    "httpMethod" : "POST",
+    "path" : "/internal/posts",
+    "handlerClass" : "com.tainted.community.web.CommunityController",
+    "handlerMethod" : "createPost",
+    "params" : [ {
+      "name" : "request",
+      "javaType" : "com.tainted.community.web.dto.CreatePostRequest",
+      "kind" : "BODY"
+    } ],
+    "authRequired" : false
+  }, {
+    "id" : "post-internal-posts-id-comments",
+    "httpMethod" : "POST",
+    "path" : "/internal/posts/{id}/comments",
+    "handlerClass" : "com.tainted.community.web.CommunityController",
+    "handlerMethod" : "addComment",
+    "params" : [ {
+      "name" : "id",
+      "javaType" : "java.lang.String",
+      "kind" : "PATH"
+    }, {
+      "name" : "request",
+      "javaType" : "com.tainted.community.web.dto.CreateCommentRequest",
+      "kind" : "BODY"
+    } ],
+    "authRequired" : false
+  }, {
+    "id" : "post-internal-posts-id-like",
+    "httpMethod" : "POST",
+    "path" : "/internal/posts/{id}/like",
+    "handlerClass" : "com.tainted.community.web.CommunityController",
+    "handlerMethod" : "like",
+    "params" : [ {
+      "name" : "id",
+      "javaType" : "java.lang.String",
+      "kind" : "PATH"
+    } ],
+    "authRequired" : false
+  } ],
+  "paths" : [ {
+    "id" : "get-internal-posts-s200-1",
+    "endpointId" : "get-internal-posts",
+    "sampleInput" : { },
+    "expectedStatus" : 200,
+    "sampleResponse" : [ {
+      "id" : "probe-id-97627",
+      "userId" : "probe",
+      "title" : "probe",
+      "category" : "probe",
+      "content" : "probe",
+      "moodEmoji" : null,
+      "nickname" : "probe",
+      "likes" : 1,
+      "createdAt" : "2036-12-31T15:00:00Z"
+    } ],
+    "capturedSqlIds" : [ "sql-get-internal-posts-s200-1-1" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ "seed-get-internal-posts-1" ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "get-internal-posts-id-s200-1",
+    "endpointId" : "get-internal-posts-id",
+    "sampleInput" : {
+      "id" : "probe-id-94143"
+    },
+    "expectedStatus" : 200,
+    "sampleResponse" : {
+      "id" : "probe-id-94143",
+      "userId" : "probe",
+      "title" : "probe",
+      "category" : "probe",
+      "content" : "probe",
+      "moodEmoji" : null,
+      "nickname" : "probe",
+      "likes" : 1,
+      "createdAt" : "2036-12-31T15:00:00Z"
+    },
+    "capturedSqlIds" : [ "sql-get-internal-posts-id-s200-1-1" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ "seed-get-internal-posts-id-1" ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "get-internal-posts-id-s404-1",
+    "endpointId" : "get-internal-posts-id",
+    "sampleInput" : { },
+    "expectedStatus" : 404,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Post not found",
+      "status" : 404,
+      "detail" : "post not found: missing"
+    },
+    "capturedSqlIds" : [ "sql-get-internal-posts-id-s404-1-1" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "get-internal-posts-id-s200-2",
+    "endpointId" : "get-internal-posts-id",
+    "sampleInput" : {
+      "id" : ""
+    },
+    "expectedStatus" : 200,
+    "sampleResponse" : [ {
+      "id" : "probe-id-94143",
+      "userId" : "probe",
+      "title" : "probe",
+      "category" : "probe",
+      "content" : "probe",
+      "moodEmoji" : null,
+      "nickname" : "probe",
+      "likes" : 1,
+      "createdAt" : "2036-12-31T15:00:00Z"
+    }, {
+      "id" : "probe-id-97627",
+      "userId" : "probe",
+      "title" : "probe",
+      "category" : "probe",
+      "content" : "probe",
+      "moodEmoji" : null,
+      "nickname" : "probe",
+      "likes" : 1,
+      "createdAt" : "2036-12-31T15:00:00Z"
+    } ],
+    "capturedSqlIds" : [ "sql-get-internal-posts-id-s200-2-1" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s201-1",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "userId" : "sample-userId",
+      "title" : "sample-title",
+      "category" : "sample-category",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 201,
+    "sampleResponse" : {
+      "postId" : "7457a4bf-4f21-45ad-95b8-9ff78265ca85"
+    },
+    "capturedSqlIds" : [ "sql-post-internal-posts-s201-1-1", "sql-post-internal-posts-s201-1-2" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s400-1",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "title" : "sample-title",
+      "category" : "sample-category",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s400-2",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "userId" : null,
+      "title" : "sample-title",
+      "category" : "sample-category",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s400-3",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "userId" : "sample-userId",
+      "category" : "sample-category",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s400-4",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "userId" : "sample-userId",
+      "title" : "sample-title",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s400-5",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "userId" : "sample-userId",
+      "title" : "sample-title",
+      "category" : "sample-category",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s201-2",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "userId" : "sample-userId",
+      "title" : "sample-title",
+      "category" : "sample-category",
+      "content" : "sample-content",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 201,
+    "sampleResponse" : {
+      "postId" : "db408264-d0fd-4b92-847f-88d732ff190d"
+    },
+    "capturedSqlIds" : [ "sql-post-internal-posts-s201-2-1", "sql-post-internal-posts-s201-2-2" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ "binding count mismatch in sql-post-internal-posts-s201-2-2: placeholders=9 bindings=8" ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s400-6",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "userId" : "sample-userId",
+      "title" : "sample-title",
+      "category" : "sample-category",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s400-7",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "category" : "sample-category",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "fuzzer",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s400-8",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "title" : "sample-title",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "fuzzer",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s400-9",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "title" : "sample-title",
+      "category" : "sample-category",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "fuzzer",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s400-10",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "title" : "sample-title",
+      "category" : "sample-category",
+      "content" : "sample-content",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "fuzzer",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-s400-11",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "title" : "sample-title",
+      "category" : "sample-category",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "fuzzer",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-negval-category-not_blank",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "userId" : "sample-userId",
+      "title" : "sample-title",
+      "category" : "",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "negative-validation",
+    "constraints" : [ "negative-validation:category:NOT_BLANK" ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-negval-content-not_blank",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "userId" : "sample-userId",
+      "title" : "sample-title",
+      "category" : "sample-category",
+      "content" : "",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "negative-validation",
+    "constraints" : [ "negative-validation:content:NOT_BLANK" ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-negval-nickname-not_blank",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "userId" : "sample-userId",
+      "title" : "sample-title",
+      "category" : "sample-category",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : ""
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "negative-validation",
+    "constraints" : [ "negative-validation:nickname:NOT_BLANK" ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-negval-title-not_blank",
+    "endpointId" : "post-internal-posts",
+    "sampleInput" : {
+      "userId" : "sample-userId",
+      "title" : "",
+      "category" : "sample-category",
+      "content" : "sample-content",
+      "moodEmoji" : "sample-moodEmoji",
+      "nickname" : "sample-nickname"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "negative-validation",
+    "constraints" : [ "negative-validation:title:NOT_BLANK" ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-id-comments-s404-1",
+    "endpointId" : "post-internal-posts-id-comments",
+    "sampleInput" : {
+      "author" : "sample-author",
+      "role" : "sample-role",
+      "content" : "sample-content",
+      "id" : "probe-id-94794"
+    },
+    "expectedStatus" : 404,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Post not found",
+      "status" : 404,
+      "detail" : "post not found: probe-id-94794"
+    },
+    "capturedSqlIds" : [ "sql-post-internal-posts-id-comments-s404-1-1" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ "seed-post-internal-posts-id-comments-p0-0" ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-id-comments-s400-1",
+    "endpointId" : "post-internal-posts-id-comments",
+    "sampleInput" : {
+      "role" : "sample-role",
+      "content" : "sample-content",
+      "id" : "probe-id-94794_1"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ "seed-post-internal-posts-id-comments-p1-0" ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-id-comments-s400-2",
+    "endpointId" : "post-internal-posts-id-comments",
+    "sampleInput" : {
+      "author" : null,
+      "role" : "sample-role",
+      "content" : "sample-content",
+      "id" : "probe-id-94794_2"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ "seed-post-internal-posts-id-comments-p2-0" ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-id-comments-s400-3",
+    "endpointId" : "post-internal-posts-id-comments",
+    "sampleInput" : {
+      "author" : "sample-author",
+      "content" : "sample-content",
+      "id" : "probe-id-94794_3"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ "seed-post-internal-posts-id-comments-p3-0" ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-id-comments-s400-4",
+    "endpointId" : "post-internal-posts-id-comments",
+    "sampleInput" : {
+      "author" : "sample-author",
+      "role" : "sample-role",
+      "id" : "probe-id-94794_4"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ "seed-post-internal-posts-id-comments-p4-0" ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-id-comments-s400-5",
+    "endpointId" : "post-internal-posts-id-comments",
+    "sampleInput" : {
+      "content" : "sample-content",
+      "id" : "probe-id-94794_5"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "fuzzer",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ "seed-post-internal-posts-id-comments-p5-0" ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-id-comments-s400-6",
+    "endpointId" : "post-internal-posts-id-comments",
+    "sampleInput" : {
+      "role" : "sample-role",
+      "id" : "probe-id-94794_6"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "fuzzer",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ "seed-post-internal-posts-id-comments-p6-0" ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-id-comments-negval-author-not_blank",
+    "endpointId" : "post-internal-posts-id-comments",
+    "sampleInput" : {
+      "author" : "",
+      "role" : "sample-role",
+      "content" : "sample-content",
+      "id" : "probe-id-94794"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "negative-validation",
+    "constraints" : [ "negative-validation:author:NOT_BLANK" ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-id-comments-negval-content-not_blank",
+    "endpointId" : "post-internal-posts-id-comments",
+    "sampleInput" : {
+      "author" : "sample-author",
+      "role" : "sample-role",
+      "content" : "",
+      "id" : "probe-id-94794"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "negative-validation",
+    "constraints" : [ "negative-validation:content:NOT_BLANK" ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-id-comments-negval-role-not_blank",
+    "endpointId" : "post-internal-posts-id-comments",
+    "sampleInput" : {
+      "author" : "sample-author",
+      "role" : "",
+      "content" : "sample-content",
+      "id" : "probe-id-94794"
+    },
+    "expectedStatus" : 400,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Validation failed",
+      "status" : 400,
+      "detail" : "공백일 수 없습니다"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.community.error.GlobalExceptionHandler",
+      "method" : "handleValidation",
+      "line" : 24,
+      "branchIndex" : 0
+    } ],
+    "discoveredBy" : "negative-validation",
+    "constraints" : [ "negative-validation:role:NOT_BLANK" ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "post-internal-posts-id-like-s200-1",
+    "endpointId" : "post-internal-posts-id-like",
+    "sampleInput" : {
+      "id" : "probe-id-96125"
+    },
+    "expectedStatus" : 200,
+    "sampleResponse" : {
+      "postId" : "probe-id-96125",
+      "likes" : 2
+    },
+    "capturedSqlIds" : [ "sql-post-internal-posts-id-like-s200-1-1", "sql-post-internal-posts-id-like-s200-1-2" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ "binding count mismatch in sql-post-internal-posts-id-like-s200-1-2: placeholders=9 bindings=8" ],
+    "requiredSeedIds" : [ "seed-post-internal-posts-id-like-p0-0" ],
+    "capturedEventEmitIds" : [ ]
+  } ],
+  "sql" : [ {
+    "id" : "sql-get-internal-posts-s200-1-1",
+    "pathId" : "get-internal-posts-s200-1",
+    "sqlKind" : "SELECT",
+    "normalizedSql" : "select post0_.id as id1_1_, post0_.category as category2_1_, post0_.content as content3_1_, post0_.created_at as created_4_1_, post0_.likes as likes5_1_, post0_.mood_emoji as mood_emo6_1_, post0_.nickname as nickname7_1_, post0_.title as title8_1_, post0_.user_id as user_id9_1_ from post post0_ order by post0_.created_at desc",
+    "tableName" : "post",
+    "bindings" : [ ]
+  }, {
+    "id" : "sql-get-internal-posts-id-s200-1-1",
+    "pathId" : "get-internal-posts-id-s200-1",
+    "sqlKind" : "SELECT",
+    "normalizedSql" : "select post0_.id as id1_1_0_, post0_.category as category2_1_0_, post0_.content as content3_1_0_, post0_.created_at as created_4_1_0_, post0_.likes as likes5_1_0_, post0_.mood_emoji as mood_emo6_1_0_, post0_.nickname as nickname7_1_0_, post0_.title as title8_1_0_, post0_.user_id as user_id9_1_0_ from post post0_ where post0_.id=?",
+    "tableName" : "post",
+    "bindings" : [ {
+      "position" : 1,
+      "column" : "id",
+      "value" : "probe-id-94143",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    } ]
+  }, {
+    "id" : "sql-get-internal-posts-id-s404-1-1",
+    "pathId" : "get-internal-posts-id-s404-1",
+    "sqlKind" : "SELECT",
+    "normalizedSql" : "select post0_.id as id1_1_0_, post0_.category as category2_1_0_, post0_.content as content3_1_0_, post0_.created_at as created_4_1_0_, post0_.likes as likes5_1_0_, post0_.mood_emoji as mood_emo6_1_0_, post0_.nickname as nickname7_1_0_, post0_.title as title8_1_0_, post0_.user_id as user_id9_1_0_ from post post0_ where post0_.id=?",
+    "tableName" : "post",
+    "bindings" : [ {
+      "position" : 1,
+      "column" : "id",
+      "value" : "missing",
+      "origin" : "LITERAL",
+      "table" : "post"
+    } ]
+  }, {
+    "id" : "sql-get-internal-posts-id-s200-2-1",
+    "pathId" : "get-internal-posts-id-s200-2",
+    "sqlKind" : "SELECT",
+    "normalizedSql" : "select post0_.id as id1_1_, post0_.category as category2_1_, post0_.content as content3_1_, post0_.created_at as created_4_1_, post0_.likes as likes5_1_, post0_.mood_emoji as mood_emo6_1_, post0_.nickname as nickname7_1_, post0_.title as title8_1_, post0_.user_id as user_id9_1_ from post post0_ order by post0_.created_at desc",
+    "tableName" : "post",
+    "bindings" : [ ]
+  }, {
+    "id" : "sql-post-internal-posts-s201-1-1",
+    "pathId" : "post-internal-posts-s201-1",
+    "sqlKind" : "SELECT",
+    "normalizedSql" : "select post0_.id as id1_1_0_, post0_.category as category2_1_0_, post0_.content as content3_1_0_, post0_.created_at as created_4_1_0_, post0_.likes as likes5_1_0_, post0_.mood_emoji as mood_emo6_1_0_, post0_.nickname as nickname7_1_0_, post0_.title as title8_1_0_, post0_.user_id as user_id9_1_0_ from post post0_ where post0_.id=?",
+    "tableName" : "post",
+    "bindings" : [ {
+      "position" : 1,
+      "column" : "id",
+      "value" : "7457a4bf-4f21-45ad-95b8-9ff78265ca85",
+      "origin" : "LITERAL",
+      "table" : "post"
+    } ]
+  }, {
+    "id" : "sql-post-internal-posts-s201-1-2",
+    "pathId" : "post-internal-posts-s201-1",
+    "sqlKind" : "INSERT",
+    "normalizedSql" : "insert into post (category, content, created_at, likes, mood_emoji, nickname, title, user_id, id) values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    "tableName" : "post",
+    "bindings" : [ {
+      "position" : 1,
+      "column" : "category",
+      "value" : "sample-category",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    }, {
+      "position" : 2,
+      "column" : "content",
+      "value" : "sample-content",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    }, {
+      "position" : 3,
+      "column" : "created_at",
+      "value" : "2026-06-20 14:06:24.179841",
+      "origin" : "LITERAL",
+      "table" : "post"
+    }, {
+      "position" : 4,
+      "column" : "likes",
+      "value" : "0",
+      "origin" : "LITERAL",
+      "table" : "post"
+    }, {
+      "position" : 5,
+      "column" : "mood_emoji",
+      "value" : "sample-moodEmoji",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    }, {
+      "position" : 6,
+      "column" : "nickname",
+      "value" : "sample-nickname",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    }, {
+      "position" : 7,
+      "column" : "title",
+      "value" : "sample-title",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    }, {
+      "position" : 8,
+      "column" : "user_id",
+      "value" : "sample-userId",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    }, {
+      "position" : 9,
+      "column" : "id",
+      "value" : "7457a4bf-4f21-45ad-95b8-9ff78265ca85",
+      "origin" : "LITERAL",
+      "table" : "post"
+    } ]
+  }, {
+    "id" : "sql-post-internal-posts-s201-2-1",
+    "pathId" : "post-internal-posts-s201-2",
+    "sqlKind" : "SELECT",
+    "normalizedSql" : "select post0_.id as id1_1_0_, post0_.category as category2_1_0_, post0_.content as content3_1_0_, post0_.created_at as created_4_1_0_, post0_.likes as likes5_1_0_, post0_.mood_emoji as mood_emo6_1_0_, post0_.nickname as nickname7_1_0_, post0_.title as title8_1_0_, post0_.user_id as user_id9_1_0_ from post post0_ where post0_.id=?",
+    "tableName" : "post",
+    "bindings" : [ {
+      "position" : 1,
+      "column" : "id",
+      "value" : "db408264-d0fd-4b92-847f-88d732ff190d",
+      "origin" : "LITERAL",
+      "table" : "post"
+    } ]
+  }, {
+    "id" : "sql-post-internal-posts-s201-2-2",
+    "pathId" : "post-internal-posts-s201-2",
+    "sqlKind" : "INSERT",
+    "normalizedSql" : "insert into post (category, content, created_at, likes, mood_emoji, nickname, title, user_id, id) values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    "tableName" : "post",
+    "bindings" : [ {
+      "position" : 1,
+      "column" : "category",
+      "value" : "sample-category",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    }, {
+      "position" : 2,
+      "column" : "content",
+      "value" : "sample-content",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    }, {
+      "position" : 3,
+      "column" : "created_at",
+      "value" : "2026-06-20 14:06:28.206567",
+      "origin" : "LITERAL",
+      "table" : "post"
+    }, {
+      "position" : 4,
+      "column" : "likes",
+      "value" : "0",
+      "origin" : "LITERAL",
+      "table" : "post"
+    }, {
+      "position" : 6,
+      "column" : "nickname",
+      "value" : "sample-nickname",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    }, {
+      "position" : 7,
+      "column" : "title",
+      "value" : "sample-title",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    }, {
+      "position" : 8,
+      "column" : "user_id",
+      "value" : "sample-userId",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    }, {
+      "position" : 9,
+      "column" : "id",
+      "value" : "db408264-d0fd-4b92-847f-88d732ff190d",
+      "origin" : "LITERAL",
+      "table" : "post"
+    } ]
+  }, {
+    "id" : "sql-post-internal-posts-id-comments-s404-1-1",
+    "pathId" : "post-internal-posts-id-comments-s404-1",
+    "sqlKind" : "SELECT",
+    "normalizedSql" : "select post0_.id as id1_1_0_, post0_.category as category2_1_0_, post0_.content as content3_1_0_, post0_.created_at as created_4_1_0_, post0_.likes as likes5_1_0_, post0_.mood_emoji as mood_emo6_1_0_, post0_.nickname as nickname7_1_0_, post0_.title as title8_1_0_, post0_.user_id as user_id9_1_0_ from post post0_ where post0_.id=?",
+    "tableName" : "post",
+    "bindings" : [ {
+      "position" : 1,
+      "column" : "id",
+      "value" : "probe-id-94794",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    } ]
+  }, {
+    "id" : "sql-post-internal-posts-id-like-s200-1-1",
+    "pathId" : "post-internal-posts-id-like-s200-1",
+    "sqlKind" : "SELECT",
+    "normalizedSql" : "select post0_.id as id1_1_0_, post0_.category as category2_1_0_, post0_.content as content3_1_0_, post0_.created_at as created_4_1_0_, post0_.likes as likes5_1_0_, post0_.mood_emoji as mood_emo6_1_0_, post0_.nickname as nickname7_1_0_, post0_.title as title8_1_0_, post0_.user_id as user_id9_1_0_ from post post0_ where post0_.id=?",
+    "tableName" : "post",
+    "bindings" : [ {
+      "position" : 1,
+      "column" : "id",
+      "value" : "probe-id-96125",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    } ]
+  }, {
+    "id" : "sql-post-internal-posts-id-like-s200-1-2",
+    "pathId" : "post-internal-posts-id-like-s200-1",
+    "sqlKind" : "UPDATE",
+    "normalizedSql" : "update post set category=?, content=?, created_at=?, likes=?, mood_emoji=?, nickname=?, title=?, user_id=? where id=?",
+    "tableName" : "post",
+    "bindings" : [ {
+      "position" : 1,
+      "column" : "category",
+      "value" : "probe",
+      "origin" : "LITERAL",
+      "table" : "post"
+    }, {
+      "position" : 2,
+      "column" : "content",
+      "value" : "probe",
+      "origin" : "LITERAL",
+      "table" : "post"
+    }, {
+      "position" : 3,
+      "column" : "created_at",
+      "value" : "2037-01-01 00:00:00.0",
+      "origin" : "LITERAL",
+      "table" : "post"
+    }, {
+      "position" : 4,
+      "column" : "likes",
+      "value" : "2",
+      "origin" : "LITERAL",
+      "table" : "post"
+    }, {
+      "position" : 6,
+      "column" : "nickname",
+      "value" : "probe",
+      "origin" : "LITERAL",
+      "table" : "post"
+    }, {
+      "position" : 7,
+      "column" : "title",
+      "value" : "probe",
+      "origin" : "LITERAL",
+      "table" : "post"
+    }, {
+      "position" : 8,
+      "column" : "user_id",
+      "value" : "probe",
+      "origin" : "LITERAL",
+      "table" : "post"
+    }, {
+      "position" : 9,
+      "column" : "id",
+      "value" : "probe-id-96125",
+      "origin" : "API_PARAM",
+      "table" : "post"
+    } ]
+  } ],
+  "tables" : [ {
+    "name" : "comment",
+    "columns" : [ {
+      "name" : "id",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : true,
+      "autoIncrement" : false
+    }, {
+      "name" : "author",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "content",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "created_at",
+      "jdbcType" : "DATETIME",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "post_id",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "role",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    } ],
+    "foreignKeys" : [ ],
+    "uniqueKeys" : [ [ "id" ] ]
+  }, {
+    "name" : "post",
+    "columns" : [ {
+      "name" : "id",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : true,
+      "autoIncrement" : false
+    }, {
+      "name" : "category",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "content",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "created_at",
+      "jdbcType" : "DATETIME",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "likes",
+      "jdbcType" : "INT",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "mood_emoji",
+      "jdbcType" : "VARCHAR",
+      "nullable" : true,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "nickname",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "title",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    }, {
+      "name" : "user_id",
+      "jdbcType" : "VARCHAR",
+      "nullable" : false,
+      "primaryKey" : false,
+      "autoIncrement" : false
+    } ],
+    "foreignKeys" : [ ],
+    "uniqueKeys" : [ [ "id" ] ]
+  } ],
+  "mappers" : [ ],
+  "httpCalls" : [ ],
+  "wsEndpoints" : [ ],
+  "wsExchanges" : [ ],
+  "kafkaConsumers" : [ ],
+  "kafkaExchanges" : [ ],
+  "seeds" : [ {
+    "id" : "seed-get-internal-posts-1",
+    "pathId" : "get-internal-posts-s200-1",
+    "table" : "post",
+    "columns" : [ "id", "category", "content", "created_at", "likes", "nickname", "title", "user_id" ],
+    "values" : [ "probe-id-97627", "probe", "probe", "2037-01-01T00:00", "1", "probe", "probe", "probe" ]
+  }, {
+    "id" : "seed-get-internal-posts-id-1",
+    "pathId" : "get-internal-posts-id-s200-1",
+    "table" : "post",
+    "columns" : [ "id", "category", "content", "created_at", "likes", "nickname", "title", "user_id" ],
+    "values" : [ "probe-id-94143", "probe", "probe", "2037-01-01T00:00", "1", "probe", "probe", "probe" ]
+  }, {
+    "id" : "seed-post-internal-posts-id-comments-p0-0",
+    "pathId" : "post-internal-posts-id-comments-s404-1",
+    "table" : "comment",
+    "columns" : [ "id", "author", "content", "created_at", "post_id", "role" ],
+    "values" : [ "probe-id-94794", "probe", "probe", "2037-01-01T00:00", "probe", "probe" ]
+  }, {
+    "id" : "seed-post-internal-posts-id-comments-p1-0",
+    "pathId" : "post-internal-posts-id-comments-s400-1",
+    "table" : "comment",
+    "columns" : [ "id", "author", "content", "created_at", "post_id", "role" ],
+    "values" : [ "probe-id-94794_1", "probe", "probe", "2037-01-01T00:00", "probe", "probe" ]
+  }, {
+    "id" : "seed-post-internal-posts-id-comments-p2-0",
+    "pathId" : "post-internal-posts-id-comments-s400-2",
+    "table" : "comment",
+    "columns" : [ "id", "author", "content", "created_at", "post_id", "role" ],
+    "values" : [ "probe-id-94794_2", "probe", "probe", "2037-01-01T00:00", "probe", "probe" ]
+  }, {
+    "id" : "seed-post-internal-posts-id-comments-p3-0",
+    "pathId" : "post-internal-posts-id-comments-s400-3",
+    "table" : "comment",
+    "columns" : [ "id", "author", "content", "created_at", "post_id", "role" ],
+    "values" : [ "probe-id-94794_3", "probe", "probe", "2037-01-01T00:00", "probe", "probe" ]
+  }, {
+    "id" : "seed-post-internal-posts-id-comments-p4-0",
+    "pathId" : "post-internal-posts-id-comments-s400-4",
+    "table" : "comment",
+    "columns" : [ "id", "author", "content", "created_at", "post_id", "role" ],
+    "values" : [ "probe-id-94794_4", "probe", "probe", "2037-01-01T00:00", "probe", "probe" ]
+  }, {
+    "id" : "seed-post-internal-posts-id-comments-p5-0",
+    "pathId" : "post-internal-posts-id-comments-s400-5",
+    "table" : "comment",
+    "columns" : [ "id", "author", "content", "created_at", "post_id", "role" ],
+    "values" : [ "probe-id-94794_5", "probe", "probe", "2037-01-01T00:00", "probe", "probe" ]
+  }, {
+    "id" : "seed-post-internal-posts-id-comments-p6-0",
+    "pathId" : "post-internal-posts-id-comments-s400-6",
+    "table" : "comment",
+    "columns" : [ "id", "author", "content", "created_at", "post_id", "role" ],
+    "values" : [ "probe-id-94794_6", "probe", "probe", "2037-01-01T00:00", "probe", "probe" ]
+  }, {
+    "id" : "seed-post-internal-posts-id-like-p0-0",
+    "pathId" : "post-internal-posts-id-like-s200-1",
+    "table" : "post",
+    "columns" : [ "id", "category", "content", "created_at", "likes", "nickname", "title", "user_id" ],
+    "values" : [ "probe-id-96125", "probe", "probe", "2037-01-01T00:00", "1", "probe", "probe", "probe" ]
+  } ],
+  "capturedEventEmits" : [ ]
+}
